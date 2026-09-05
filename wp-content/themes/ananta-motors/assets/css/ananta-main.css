@@ -1,0 +1,676 @@
+/* =================================================================
+   ANANTA MOTORS — DESIGN SYSTEM
+   Light Theme | British Racing Green Accent | Scandinavian Minimalism
+   ================================================================= */
+
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+:root {
+    /* Primary — British Racing Green */
+    --am-green-900: #0a2e0a;
+    --am-green-800: #14461a;
+    --am-green-700: #1a5c22;
+    --am-green-600: #1e6f28;
+    --am-green-500: #228B22;
+    --am-green-400: #3da63d;
+    --am-green-300: #5ec45e;
+    --am-green-200: #a3dfa3;
+    --am-green-100: #d4f0d4;
+    --am-green-50:  #edf8ed;
+
+    /* Metallic accent */
+    --am-metallic:       linear-gradient(135deg, #1a5c22 0%, #228B22 50%, #1a5c22 100%);
+    --am-metallic-hover: linear-gradient(135deg, #14461a 0%, #1e6f28 50%, #14461a 100%);
+
+    /* Neutrals — LIGHT THEME */
+    --am-black:    #0f172a;
+    --am-dark:     #1e293b;
+    --am-charcoal: #334155;
+    --am-grey-900: #374151;
+    --am-grey-800: #4b5563;
+    --am-grey-700: #6b7280;
+    --am-grey-600: #9ca3af;
+    --am-grey-500: #d1d5db;
+    --am-grey-400: #e5e7eb;
+    --am-grey-300: #f3f4f6;
+    --am-grey-200: #f5f5f7;
+    --am-grey-100: #f9fafb;
+    --am-grey-50:  #fafafa;
+    --am-white:    #ffffff;
+
+    /* Semantic */
+    --am-whatsapp:       #25D366;
+    --am-whatsapp-hover: #1ebe57;
+    --am-success:  #22c55e;
+    --am-warning:  #f59e0b;
+    --am-danger:   #ef4444;
+
+    /* Backgrounds */
+    --am-bg:       #ffffff;
+    --am-bg-alt:   #f5f5f7;
+    --am-bg-card:  #ffffff;
+    --am-border:   #e5e7eb;
+
+    /* Typography */
+    --am-font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --am-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --am-font-body:    'Inter', system-ui, sans-serif;
+    --am-text-primary:   #1a1a2e;
+    --am-text-secondary: #6b7280;
+    --am-text-muted:     #9ca3af;
+
+    /* Font sizes */
+    --am-text-xs:   0.75rem;
+    --am-text-sm:   0.875rem;
+    --am-text-base: 1rem;
+    --am-text-lg:   1.125rem;
+    --am-text-xl:   1.25rem;
+    --am-text-2xl:  1.5rem;
+
+    /* Spacing scale */
+    --am-space-xs:  4px;
+    --am-space-sm:  8px;
+    --am-space-md:  16px;
+    --am-space-lg:  24px;
+    --am-space-xl:  32px;
+    --am-space-2xl: 48px;
+    --am-space-3xl: 64px;
+    --am-space-4xl: 96px;
+    --am-space-5xl: 128px;
+
+    /* Border radius */
+    --am-radius-sm:  8px;
+    --am-radius-md:  12px;
+    --am-radius-lg:  16px;
+    --am-radius-xl:  24px;
+    --am-radius-full: 9999px;
+
+    /* Shadows — subtle for light theme */
+    --am-shadow-sm:  0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    --am-shadow-md:  0 4px 12px rgba(0,0,0,0.06);
+    --am-shadow-lg:  0 8px 30px rgba(0,0,0,0.08);
+    --am-shadow-xl:  0 16px 50px rgba(0,0,0,0.10);
+    --am-shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+    --am-shadow-card-hover: 0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    --am-shadow-glow: 0 0 30px rgba(34,139,34,0.12);
+
+    /* Transitions */
+    --am-ease:      cubic-bezier(0.4, 0, 0.2, 1);
+    --am-ease-out:  cubic-bezier(0, 0, 0.2, 1);
+    --am-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --am-duration:  0.3s;
+    --am-duration-slow: 0.5s;
+
+    /* Layout */
+    --am-max-width: 1400px;
+    --am-header-height: 96px;
+}
+
+/* ─── Global Reset & Base ────────────────────────────────────────── */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+body, body.ananta-theme {
+    font-family: var(--am-font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--am-text-primary);
+    background: var(--am-bg);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--am-font-heading);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--am-text-primary);
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.25rem, 3.8vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 3rem); }
+h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+h4 { font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
+
+p {
+    color: var(--am-text-secondary);
+}
+
+a {
+    color: var(--am-green-600);
+    text-decoration: none;
+    transition: color var(--am-duration) var(--am-ease);
+}
+
+a:hover {
+    color: var(--am-green-500);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+::selection {
+    background: var(--am-green-500);
+    color: var(--am-white);
+}
+
+/* ─── Site Wrapper ───────────────────────────────────────────────── */
+
+.ananta-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.ananta-main {
+    flex: 1;
+}
+
+/* ─── Utility: Container ─────────────────────────────────────────── */
+
+.ananta-container {
+    width: 100%;
+    max-width: var(--am-max-width);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 56px);
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .ananta-container {
+        padding: 0 18px;
+    }
+}
+
+/* ─── Section Spacing ────────────────────────────────────────────── */
+
+.ananta-section {
+    padding: clamp(56px, 8vw, 128px) 0;
+    background: var(--am-bg);
+    position: relative;
+}
+
+.ananta-section--alt {
+    background: var(--am-bg-alt);
+}
+
+.ananta-section--dark {
+    background: var(--am-dark);
+    color: var(--am-grey-300);
+}
+
+.ananta-section--dark h2,
+.ananta-section--dark h3,
+.ananta-section--dark h4 {
+    color: var(--am-white);
+}
+
+.ananta-section--dark p {
+    color: var(--am-grey-600);
+}
+
+.ananta-section--green {
+    background: var(--am-green-800);
+    color: var(--am-green-100);
+}
+
+.ananta-section--green h2,
+.ananta-section--green h3 {
+    color: var(--am-white);
+}
+
+.ananta-section__label {
+    display: inline-block;
+    font-family: var(--am-font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--am-green-600);
+    margin-bottom: var(--am-space-md);
+}
+
+.ananta-section__title {
+    font-family: var(--am-font-display);
+    font-size: clamp(2rem, 3.4vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--am-space-lg);
+    color: var(--am-text-primary);
+}
+
+.ananta-section__subtitle {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: var(--am-text-secondary);
+    max-width: 640px;
+    line-height: 1.7;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────── */
+
+.ananta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: var(--am-radius-full);
+    font-family: var(--am-font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all var(--am-duration) var(--am-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.ananta-btn--primary {
+    background: var(--am-green-600);
+    color: var(--am-white);
+    box-shadow: 0 2px 8px rgba(34, 139, 34, 0.25);
+}
+
+.ananta-btn--primary:hover {
+    background: var(--am-green-700);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34, 139, 34, 0.3);
+    color: var(--am-white);
+}
+
+.ananta-btn--whatsapp {
+    background: var(--am-whatsapp);
+    color: var(--am-white);
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
+    flex: 1;
+    min-width: 180px;
+}
+
+.ananta-btn--whatsapp:hover {
+    background: var(--am-whatsapp-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    color: var(--am-white);
+}
+
+.ananta-btn--booking {
+    background: transparent;
+    color: var(--am-green-600);
+    border: 2px solid var(--am-green-600);
+    flex: 1;
+    min-width: 180px;
+}
+
+.ananta-btn--booking:hover {
+    background: var(--am-green-600);
+    color: var(--am-white);
+    transform: translateY(-2px);
+}
+
+.ananta-btn--outline {
+    background: transparent;
+    color: var(--am-green-600);
+    border: 2px solid var(--am-green-600);
+}
+
+.ananta-btn--outline:hover {
+    background: var(--am-green-600);
+    color: var(--am-white);
+}
+
+.ananta-btn--outline-white {
+    background: transparent;
+    color: var(--am-white);
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.ananta-btn--outline-white:hover {
+    background: var(--am-white);
+    color: var(--am-green-700);
+}
+
+/* ─── Lead Buttons Group ─────────────────────────────────────────── */
+
+.ananta-lead-buttons {
+    display: flex;
+    gap: 12px;
+    margin: var(--am-space-lg) 0;
+    flex-wrap: wrap;
+}
+
+/* ─── WhatsApp Button — Shop Loop ────────────────────────────────── */
+
+.ananta-wa-btn--loop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--am-whatsapp);
+    color: var(--am-white);
+    border: none;
+    border-radius: var(--am-radius-full);
+    font-family: var(--am-font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all var(--am-duration) var(--am-ease);
+    margin-top: var(--am-space-sm);
+}
+
+.ananta-wa-btn--loop:hover {
+    background: var(--am-whatsapp-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+    color: var(--am-white);
+}
+
+/* ─── Sticky Mobile Bar ──────────────────────────────────────────── */
+
+.ananta-sticky-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: var(--am-white);
+    padding: 12px var(--am-space-md);
+    gap: 10px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    border-top: 1px solid var(--am-border);
+}
+
+@media (max-width: 768px) {
+    .ananta-sticky-bar { display: flex; }
+    .ananta-lead-buttons { display: none; }
+    .ananta-single-car { padding-bottom: 80px; }
+}
+
+.ananta-sticky-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: var(--am-radius-full);
+    font-family: var(--am-font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all var(--am-duration) var(--am-ease);
+}
+
+.ananta-sticky-btn--wa {
+    background: var(--am-whatsapp);
+    color: var(--am-white);
+}
+
+.ananta-sticky-btn--book {
+    background: var(--am-green-600);
+    color: var(--am-white);
+}
+
+/* ─── Specs Grid ─────────────────────────────────────────────────── */
+
+.ananta-specs {
+    margin: var(--am-space-xl) 0;
+    padding: var(--am-space-xl);
+    background: var(--am-bg-alt);
+    border-radius: var(--am-radius-lg);
+    border: 1px solid var(--am-border);
+}
+
+.ananta-specs__title {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--am-space-lg);
+    padding-bottom: var(--am-space-md);
+    border-bottom: 2px solid var(--am-green-500);
+    color: var(--am-text-primary);
+}
+
+.ananta-specs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--am-space-md);
+}
+
+.ananta-spec-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--am-space-md);
+    background: var(--am-white);
+    border-radius: var(--am-radius-md);
+    border: 1px solid var(--am-border);
+    transition: all var(--am-duration) var(--am-ease);
+}
+
+.ananta-spec-card:hover {
+    border-color: var(--am-green-400);
+    box-shadow: var(--am-shadow-md);
+    transform: translateY(-2px);
+}
+
+.ananta-spec-card__label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--am-text-muted);
+}
+
+.ananta-spec-card__value {
+    font-family: var(--am-font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--am-text-primary);
+}
+
+/* ─── Trust Badges ───────────────────────────────────────────────── */
+
+.ananta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-sm);
+    margin-top: var(--am-space-lg);
+}
+
+.ananta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--am-radius-full);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ananta-badge--green {
+    background: var(--am-green-50);
+    color: var(--am-green-700);
+    border: 1px solid var(--am-green-200);
+}
+
+.ananta-badge--red {
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--am-danger);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* ─── Highlight Tags ─────────────────────────────────────────────── */
+
+.ananta-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-sm);
+    margin-top: var(--am-space-md);
+}
+
+.ananta-highlight-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    background: var(--am-green-50);
+    color: var(--am-green-700);
+    border: 1px solid var(--am-green-200);
+    border-radius: var(--am-radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ─── Noise Texture (subtle) ─────────────────────────────────────── */
+
+.ananta-noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.015;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Custom Cursor Effect ───────────────────────────────────────── */
+
+.ananta-cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--am-green-500);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.15s var(--am-ease), opacity 0.15s var(--am-ease);
+}
+
+.ananta-cursor--hover {
+    transform: scale(2.5);
+    background: rgba(34, 139, 34, 0.08);
+    border-color: var(--am-green-400);
+}
+
+@media (max-width: 1024px) {
+    .ananta-cursor { display: none; }
+}
+
+/* ─── Page Loader ────────────────────────────────────────────────── */
+
+.ananta-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: var(--am-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s var(--am-ease), visibility 0.5s;
+}
+
+.ananta-loader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Loader logo — fixed size on all pages (WooCommerce img rules must not stretch it) */
+.ananta-loader__logo,
+.woocommerce .ananta-loader__logo,
+.woocommerce-page .ananta-loader__logo,
+body.woocommerce .ananta-loader img.ananta-loader__logo,
+body.woocommerce-page .ananta-loader img.ananta-loader__logo {
+    width: auto !important;
+    max-width: 280px !important;
+    height: 140px !important;
+    object-fit: contain !important;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+    .ananta-loader__logo,
+    .woocommerce .ananta-loader__logo,
+    .woocommerce-page .ananta-loader__logo,
+    body.woocommerce .ananta-loader img.ananta-loader__logo,
+    body.woocommerce-page .ananta-loader img.ananta-loader__logo {
+        max-width: 200px !important;
+        height: 100px !important;
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 1;   }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--am-grey-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--am-grey-500);
+    border-radius: var(--am-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--am-green-500);
+}
+
+/* ─── Hide WooCommerce cart elements globally ────────────────────── */
+
+.woocommerce-cart-form,
+.cart-collaterals,
+.wc-block-cart,
+.wc-block-checkout,
+.widget_shopping_cart,
+a.cart-contents,
+.site-header-cart {
+    display: none !important;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+    .ananta-specs__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--am-space-sm);
+    }
+
+    .ananta-spec-card {
+        padding: var(--am-space-sm);
+    }
+
+    .ananta-specs {
+        padding: var(--am-space-md);
+    }
+}

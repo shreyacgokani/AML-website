@@ -1,0 +1,1566 @@
+/* =================================================================
+   ANANTA MOTORS — LISTING & SINGLE CAR PAGES
+   Light Theme — Standalone theme
+   ================================================================= */
+
+/* ═══════════════════════════════════════════════════════════════════
+   LISTING PAGE — HERO
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-listing-hero {
+    padding: var(--am-space-3xl) 0 var(--am-space-xl);
+    background: var(--am-bg-alt);
+    text-align: center;
+    width: 100%;
+}
+
+.ananta-listing-hero h1 {
+    font-family: var(--am-font-heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--am-text-primary);
+    margin: var(--am-space-sm) 0;
+}
+
+.ananta-listing-hero__sub {
+    color: var(--am-text-secondary);
+    font-size: var(--am-text-lg);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LISTING — LAYOUT (full-width, no sidebar)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-listing {
+    padding: var(--am-space-2xl) 0 var(--am-space-3xl);
+    background: var(--am-bg);
+    width: 100%;
+}
+
+.ananta-listing__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--am-space-xl);
+    width: 100%;
+    max-width: var(--am-max-width);
+    margin: 0 auto;
+    padding: 0 var(--am-space-lg);
+    box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HORIZONTAL FILTER CHIPS BAR
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-filters {
+    position: relative;
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    padding: var(--am-space-md) var(--am-space-lg);
+    box-shadow: var(--am-shadow-sm);
+    width: 100%;
+    box-sizing: border-box;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+.ananta-filters__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--am-space-md);
+}
+
+.ananta-filters__header h3 {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-lg);
+    color: var(--am-text-primary);
+    margin: 0;
+}
+
+.ananta-filters__reset {
+    background: none;
+    border: none;
+    color: var(--am-green-600);
+    font-size: var(--am-text-sm);
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+.ananta-filters__reset:hover {
+    color: var(--am-green-700);
+}
+
+.ananta-filters__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-sm);
+    align-items: center;
+}
+
+.ananta-filter-group {
+    margin-bottom: 0;
+    position: relative;
+}
+
+.ananta-filter-group__label {
+    display: block;
+    font-size: var(--am-text-xs);
+    font-weight: 600;
+    color: var(--am-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--am-space-xs);
+}
+
+.ananta-filter-select,
+.ananta-filter-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--am-bg-alt);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-full);
+    color: var(--am-text-primary);
+    font-family: var(--am-font-body);
+    font-size: var(--am-text-sm);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+}
+
+.ananta-filter-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.ananta-filter-select:focus,
+.ananta-filter-input:focus {
+    outline: none;
+    border-color: var(--am-green-500);
+    box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.1);
+}
+
+.ananta-filter-range {
+    display: flex;
+    align-items: center;
+    gap: var(--am-space-xs);
+}
+
+.ananta-filter-range__sep {
+    color: var(--am-text-muted);
+    flex-shrink: 0;
+}
+
+.ananta-filter-range .ananta-filter-input {
+    width: 50%;
+    min-width: 0;
+}
+
+/* Active filter pills */
+.ananta-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-xs);
+    margin-top: var(--am-space-sm);
+}
+
+.ananta-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    background: var(--am-green-50);
+    color: var(--am-green-700);
+    border: 1px solid var(--am-green-200);
+    border-radius: var(--am-radius-full);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.ananta-filter-pill__remove {
+    background: none;
+    border: none;
+    color: var(--am-green-600);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    margin-left: 2px;
+}
+
+/* Mobile filter overlay */
+@media (max-width: 991px) {
+    .ananta-filters--mobile-hidden {
+        display: none;
+    }
+
+    .ananta-filters--open {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999;
+        border-radius: 0;
+        overflow-y: auto;
+        padding: var(--am-space-xl);
+    }
+
+    .ananta-filters__row {
+        flex-direction: column;
+    }
+
+    .ananta-filter-group {
+        width: 100%;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TOOLBAR (Count + Sort + Toggle)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-listing__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--am-space-lg);
+    flex-wrap: wrap;
+    gap: var(--am-space-sm);
+}
+
+.ananta-listing__count {
+    font-size: var(--am-text-base);
+    color: var(--am-text-secondary);
+}
+
+.ananta-listing__sort {
+    display: flex;
+    align-items: center;
+    gap: var(--am-space-sm);
+}
+
+.ananta-listing__sort label {
+    font-size: var(--am-text-sm);
+    color: var(--am-text-muted);
+    white-space: nowrap;
+}
+
+.ananta-listing__sort .ananta-filter-select {
+    width: auto;
+    min-width: 180px;
+}
+
+.ananta-listing__filter-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--am-space-xs);
+    padding: var(--am-space-sm) var(--am-space-md);
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-full);
+    color: var(--am-text-primary);
+    cursor: pointer;
+    font-family: var(--am-font-body);
+    font-size: var(--am-text-sm);
+    transition: border-color 0.3s;
+}
+.ananta-listing__filter-toggle:hover {
+    border-color: var(--am-green-500);
+}
+
+@media (max-width: 991px) {
+    .ananta-listing__filter-toggle {
+        display: flex;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CAR GRID
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-listing__main {
+    width: 100%;
+    min-width: 0;
+}
+
+.ananta-listing__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--am-space-lg);
+    position: relative;
+    min-height: 200px;
+    width: 100%;
+}
+
+.ananta-listing__grid--loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.ananta-listing__grid--loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 3px solid var(--am-border);
+    border-top-color: var(--am-green-500);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ─── Car Card (listing) ──────────────────────────────────────── */
+
+.ananta-listing .ananta-car-card {
+    background: var(--am-bg-card);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+    transition: transform 0.4s var(--am-ease), border-color 0.4s, box-shadow 0.4s;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: var(--am-shadow-card);
+}
+.ananta-listing .ananta-car-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--am-green-300);
+    box-shadow: var(--am-shadow-card-hover);
+}
+
+.ananta-listing .ananta-car-card__img-wrap {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+}
+.ananta-listing .ananta-car-card__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--am-ease);
+}
+.ananta-listing .ananta-car-card:hover .ananta-car-card__img-wrap img {
+    transform: scale(1.06);
+}
+
+.ananta-listing .ananta-car-card__tags {
+    position: absolute;
+    top: var(--am-space-sm);
+    left: var(--am-space-sm);
+    display: flex;
+    gap: var(--am-space-xs);
+    flex-wrap: wrap;
+}
+
+.ananta-listing .ananta-highlight-tag {
+    background: var(--am-green-600);
+    color: var(--am-white);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+.ananta-listing .ananta-car-card__body {
+    padding: var(--am-space-md) var(--am-space-lg) var(--am-space-lg);
+}
+
+.ananta-listing .ananta-car-card__title {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-lg);
+    font-weight: 600;
+    margin: 0 0 var(--am-space-xs);
+}
+.ananta-listing .ananta-car-card__title a {
+    color: var(--am-text-primary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.ananta-listing .ananta-car-card__title a:hover {
+    color: var(--am-green-600);
+}
+
+.ananta-listing .ananta-car-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-sm);
+    font-size: var(--am-text-sm);
+    color: var(--am-text-muted);
+    margin-bottom: var(--am-space-md);
+}
+.ananta-listing .ananta-car-card__meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.ananta-listing .ananta-car-card__meta span::before {
+    content: '\00B7';
+    color: var(--am-text-muted);
+}
+.ananta-listing .ananta-car-card__meta span:first-child::before {
+    display: none;
+}
+
+.ananta-listing .ananta-car-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--am-space-md);
+    border-top: 1px solid var(--am-border);
+}
+
+.ananta-listing .ananta-car-card__price {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-xl);
+    font-weight: 700;
+    color: var(--am-green-600);
+}
+
+.ananta-listing .ananta-car-card__actions {
+    display: flex;
+    gap: var(--am-space-xs);
+}
+
+.ananta-listing .ananta-wa-btn--card {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: var(--am-whatsapp);
+    color: var(--am-white);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--am-radius-full);
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+}
+.ananta-listing .ananta-wa-btn--card:hover {
+    background: var(--am-whatsapp-hover);
+    transform: scale(1.05);
+    color: var(--am-white);
+}
+
+.ananta-btn-view {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--am-border);
+    color: var(--am-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--am-radius-full);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.ananta-btn-view:hover {
+    border-color: var(--am-green-500);
+    color: var(--am-green-600);
+}
+
+/* Empty state */
+.ananta-listing__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: var(--am-space-3xl) var(--am-space-xl);
+    color: var(--am-text-muted);
+}
+.ananta-listing__empty svg {
+    margin-bottom: var(--am-space-md);
+    opacity: 0.4;
+}
+.ananta-listing__empty h3 {
+    font-family: var(--am-font-heading);
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-sm);
+}
+.ananta-listing__empty a {
+    color: var(--am-green-600);
+}
+
+/* ─── Pagination ───────────────────────────────────────────────── */
+
+.ananta-listing__pagination {
+    margin-top: var(--am-space-2xl);
+}
+
+.ananta-listing__pagination ul.page-numbers {
+    display: flex;
+    justify-content: center;
+    gap: var(--am-space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ananta-listing__pagination .page-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 var(--am-space-sm);
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-sm);
+    color: var(--am-text-secondary);
+    font-size: var(--am-text-sm);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.ananta-listing__pagination a.page-numbers:hover {
+    border-color: var(--am-green-500);
+    color: var(--am-green-600);
+}
+.ananta-listing__pagination .page-numbers.current {
+    background: var(--am-green-600);
+    border-color: var(--am-green-600);
+    color: var(--am-white);
+    font-weight: 600;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   SINGLE CAR DETAIL PAGE — AutoTrader / Cinch inspired
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-car-detail {
+    background: var(--am-bg);
+    padding-bottom: var(--am-space-3xl);
+    overflow-x: hidden;
+}
+
+/* ─── Breadcrumb ───────────────────────────────────────────────── */
+
+.ananta-car-detail__breadcrumb {
+    padding: var(--am-space-md) 0;
+    background: var(--am-bg-alt);
+    border-bottom: 1px solid var(--am-border);
+    font-size: var(--am-text-sm);
+    color: var(--am-text-muted);
+}
+.ananta-car-detail__breadcrumb a {
+    color: var(--am-text-secondary);
+    text-decoration: none;
+}
+.ananta-car-detail__breadcrumb a:hover {
+    color: var(--am-green-600);
+}
+.ananta-car-detail__breadcrumb span {
+    margin: 0 6px;
+}
+
+/* ─── Main Grid: Left (gallery+content) + Right (sidebar) ──────── */
+
+.ananta-car-detail__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: var(--am-space-2xl);
+    align-items: start;
+    padding-top: var(--am-space-xl);
+}
+@media (max-width: 1024px) {
+    .ananta-car-detail__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Left column ──────────────────────────────────────────────── */
+
+.ananta-car-detail__left {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* ─── Gallery ──────────────────────────────────────────────────── */
+
+.ananta-car-detail__gallery {
+    margin-bottom: var(--am-space-xl);
+}
+
+.ananta-sc__gallery-tabs {
+    display: flex;
+    gap: var(--am-space-xs);
+    margin-bottom: var(--am-space-md);
+}
+.ananta-sc__tab {
+    display: flex;
+    align-items: center;
+    gap: var(--am-space-xs);
+    padding: var(--am-space-sm) var(--am-space-lg);
+    background: var(--am-bg-alt);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-full);
+    color: var(--am-text-secondary);
+    font-family: var(--am-font-body);
+    font-size: var(--am-text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.ananta-sc__tab.active {
+    background: var(--am-green-600);
+    border-color: var(--am-green-600);
+    color: var(--am-white);
+}
+
+.ananta-gallery-main {
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+    background: var(--am-bg-alt);
+    box-shadow: var(--am-shadow-md);
+    position: relative;
+}
+.ananta-gallery-main img {
+    width: 100%;
+    height: 480px;
+    display: block;
+    object-fit: cover;
+}
+@media (max-width: 768px) {
+    .ananta-gallery-main img { height: 300px; }
+}
+@media (max-width: 480px) {
+    .ananta-gallery-main img { height: 220px; }
+}
+
+.ananta-gallery-count {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border-radius: var(--am-radius-full);
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+.ananta-gallery-main .swiper-button-next,
+.ananta-gallery-main .swiper-button-prev {
+    color: var(--am-white);
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    backdrop-filter: blur(10px);
+}
+.ananta-gallery-main .swiper-button-next::after,
+.ananta-gallery-main .swiper-button-prev::after {
+    font-size: 16px;
+}
+
+.ananta-gallery-thumbs {
+    margin-top: var(--am-space-sm);
+}
+.ananta-gallery-thumbs .swiper-slide {
+    border-radius: var(--am-radius-sm);
+    overflow: hidden;
+    opacity: 0.5;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: opacity 0.3s, border-color 0.3s;
+}
+.ananta-gallery-thumbs .swiper-slide-thumb-active {
+    opacity: 1;
+    border-color: var(--am-green-500);
+}
+.ananta-gallery-thumbs img {
+    width: 100%;
+    height: 64px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 360 Viewer */
+.ananta-360-viewer {
+    position: relative;
+    background: var(--am-bg-alt);
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+    cursor: grab;
+    border: 1px solid var(--am-border);
+}
+.ananta-360-viewer:active { cursor: grabbing; }
+.ananta-360-viewer canvas { display: block; width: 100%; }
+.ananta-360-viewer__hint {
+    position: absolute;
+    bottom: var(--am-space-md);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--am-space-xs) var(--am-space-md);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border-radius: var(--am-radius-full);
+    font-size: var(--am-text-sm);
+    pointer-events: none;
+}
+
+/* ─── Key Specs Bar (below gallery) ────────────────────────────── */
+
+.ananta-car-detail__specs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-sm);
+    padding: var(--am-space-lg);
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    margin-bottom: var(--am-space-xl);
+}
+.ananta-spec-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--am-space-sm);
+    padding: var(--am-space-sm) var(--am-space-md);
+    background: var(--am-bg-alt);
+    border-radius: var(--am-radius-md);
+    flex: 1 1 auto;
+    min-width: 140px;
+}
+.ananta-spec-chip__icon {
+    display: flex;
+    color: var(--am-green-600);
+    flex-shrink: 0;
+}
+.ananta-spec-chip__value {
+    display: block;
+    font-family: var(--am-font-heading);
+    font-weight: 600;
+    font-size: var(--am-text-sm);
+    color: var(--am-text-primary);
+    line-height: 1.2;
+}
+.ananta-spec-chip__label {
+    display: block;
+    font-size: 11px;
+    color: var(--am-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ─── Content Sections (Description, Specs, Trust) ─────────────── */
+
+.ananta-car-detail__section {
+    margin-bottom: var(--am-space-2xl);
+    padding-bottom: var(--am-space-2xl);
+    border-bottom: 1px solid var(--am-border);
+}
+.ananta-car-detail__section:last-child {
+    border-bottom: none;
+}
+.ananta-car-detail__section-title {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-xl);
+    font-weight: 700;
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-lg);
+}
+
+.ananta-car-detail__description {
+    color: var(--am-text-secondary);
+    line-height: 1.8;
+    font-size: var(--am-text-base);
+}
+.ananta-car-detail__description p {
+    margin-bottom: var(--am-space-md);
+}
+
+/* Full specs table */
+.ananta-car-detail__specs-table {
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+}
+.ananta-spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--am-space-md) var(--am-space-lg);
+    border-bottom: 1px solid var(--am-border);
+}
+.ananta-spec-row:last-child { border-bottom: none; }
+.ananta-spec-row:nth-child(even) { background: var(--am-bg-alt); }
+.ananta-spec-row__label {
+    font-size: var(--am-text-sm);
+    color: var(--am-text-secondary);
+    font-weight: 500;
+}
+.ananta-spec-row__value {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-sm);
+    font-weight: 600;
+    color: var(--am-text-primary);
+    text-align: right;
+}
+
+/* Trust checks */
+.ananta-trust-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--am-space-md);
+}
+.ananta-trust-check {
+    display: flex;
+    align-items: center;
+    gap: var(--am-space-sm);
+    padding: var(--am-space-md);
+    background: var(--am-green-50);
+    border: 1px solid var(--am-green-200);
+    border-radius: var(--am-radius-md);
+    font-size: var(--am-text-sm);
+    font-weight: 500;
+    color: var(--am-green-700);
+}
+
+/* ─── Sidebar (sticky price card) ──────────────────────────────── */
+
+.ananta-car-detail__sidebar {
+    position: relative;
+}
+.ananta-car-detail__sidebar-inner {
+    position: sticky;
+    top: 108px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--am-space-lg);
+}
+@media (max-width: 1024px) {
+    .ananta-car-detail__sidebar-inner {
+        position: static;
+    }
+}
+
+/* Price Card */
+.ananta-price-card {
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    padding: var(--am-space-xl);
+    box-shadow: var(--am-shadow-md);
+}
+.ananta-price-card__title {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-lg);
+    font-weight: 700;
+    color: var(--am-text-primary);
+    margin: 0 0 var(--am-space-sm);
+    line-height: 1.3;
+}
+.ananta-price-card__price {
+    font-family: var(--am-font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: var(--am-green-600);
+    margin-bottom: var(--am-space-md);
+}
+.ananta-price-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--am-space-xs);
+    margin-bottom: var(--am-space-lg);
+}
+.ananta-price-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--am-green-700);
+    background: var(--am-green-50);
+    padding: 4px 10px;
+    border-radius: var(--am-radius-full);
+    border: 1px solid var(--am-green-200);
+}
+
+/* CTA Buttons */
+.ananta-price-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--am-space-sm);
+    margin-bottom: var(--am-space-md);
+}
+.ananta-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--am-space-sm);
+    padding: 14px var(--am-space-xl);
+    border-radius: var(--am-radius-full);
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-base);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+.ananta-cta-btn--whatsapp {
+    background: #25d366;
+    color: white;
+    border-color: #25d366;
+}
+.ananta-cta-btn--whatsapp:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    color: white;
+}
+.ananta-cta-btn--booking {
+    background: var(--am-white);
+    color: var(--am-green-600);
+    border-color: var(--am-green-600);
+}
+.ananta-cta-btn--booking:hover {
+    background: var(--am-green-600);
+    color: var(--am-white);
+    transform: translateY(-2px);
+}
+.ananta-price-card__note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--am-text-sm);
+    color: var(--am-text-secondary);
+    margin: 0;
+}
+.ananta-price-card__note a {
+    color: var(--am-green-600);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Finance Card */
+.ananta-finance-card {
+    background: var(--am-bg-alt);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    padding: var(--am-space-lg);
+}
+.ananta-finance-card h3 {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-base);
+    font-weight: 600;
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-xs);
+}
+.ananta-finance-card p {
+    font-size: var(--am-text-sm);
+    color: var(--am-text-secondary);
+    margin-bottom: var(--am-space-sm);
+    line-height: 1.5;
+}
+.ananta-finance-card__link {
+    font-size: var(--am-text-sm);
+    font-weight: 600;
+    color: var(--am-green-600);
+    text-decoration: none;
+}
+.ananta-finance-card__link:hover {
+    text-decoration: underline;
+}
+
+/* Delivery Card */
+.ananta-delivery-card {
+    display: flex;
+    align-items: center;
+    gap: var(--am-space-md);
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    padding: var(--am-space-lg);
+}
+.ananta-delivery-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(34, 139, 34, 0.08);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+.ananta-delivery-card h4 {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-sm);
+    font-weight: 600;
+    color: var(--am-text-primary);
+    margin: 0 0 2px;
+}
+.ananta-delivery-card p {
+    font-size: 12px;
+    color: var(--am-text-secondary);
+    margin: 0;
+}
+
+/* ─── Sticky Mobile Bar ────────────────────────────────────────── */
+
+.ananta-sticky-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 998;
+    background: var(--am-white);
+    border-top: 1px solid var(--am-border);
+    padding: var(--am-space-sm) var(--am-space-md);
+    align-items: center;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+}
+@media (max-width: 1024px) {
+    .ananta-sticky-bar { display: flex; }
+    .ananta-car-detail { padding-bottom: 80px; }
+}
+.ananta-sticky-bar__price {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-lg);
+    font-weight: 700;
+    color: var(--am-green-600);
+    margin-right: auto;
+}
+.ananta-sticky-bar__actions {
+    display: flex;
+    gap: var(--am-space-sm);
+}
+.ananta-sticky-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--am-radius-full);
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.ananta-sticky-btn:active { transform: scale(0.97); }
+.ananta-sticky-btn--wa {
+    background: #25d366;
+    color: white;
+}
+.ananta-sticky-btn--book {
+    background: var(--am-green-600);
+    color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   WooCommerce Product Cards (fallback)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.woocommerce ul.products li.product {
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--am-border);
+    transition: all var(--am-duration) var(--am-ease);
+    background: var(--am-bg-card);
+    padding-bottom: var(--am-space-md);
+    box-shadow: var(--am-shadow-card);
+}
+
+.woocommerce ul.products li.product:hover {
+    box-shadow: var(--am-shadow-card-hover);
+    transform: translateY(-6px);
+    border-color: var(--am-green-300);
+}
+
+.woocommerce ul.products li.product img {
+    border-radius: 0;
+    transition: transform 0.6s var(--am-ease);
+}
+
+.woocommerce ul.products li.product:hover img {
+    transform: scale(1.05);
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    font-family: var(--am-font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--am-text-primary);
+    padding: var(--am-space-sm) var(--am-space-md) 0;
+}
+
+.woocommerce ul.products li.product .price {
+    color: var(--am-green-600) !important;
+    font-family: var(--am-font-heading) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    padding: var(--am-space-xs) var(--am-space-md);
+}
+
+/* Single product price */
+.single-product div.product .price {
+    font-family: var(--am-font-heading) !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: var(--am-green-600) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+    .ananta-single-car-page .ananta-specs__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ananta-single-car-page .ananta-lead-buttons {
+        flex-direction: column;
+    }
+
+    .ananta-single-car-page .ananta-btn--whatsapp,
+    .ananta-single-car-page .ananta-btn--booking {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ananta-listing .ananta-car-card__footer {
+        flex-direction: column;
+        gap: var(--am-space-sm);
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .ananta-listing .ananta-car-card__actions {
+        justify-content: center;
+    }
+
+    .ananta-listing__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAGE HERO (About, Contact, Legal pages)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-page-hero {
+    padding: calc(var(--am-space-4xl) + 60px) 0 var(--am-space-3xl);
+    background: var(--am-bg-alt);
+    text-align: center;
+}
+.ananta-page-hero--compact {
+    padding-bottom: var(--am-space-2xl);
+}
+.ananta-page-hero__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(34, 139, 34, 0.08);
+    margin-bottom: var(--am-space-lg);
+}
+.ananta-page-hero__title {
+    font-family: var(--am-font-display);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--am-text-primary);
+    line-height: 1.12;
+    margin-bottom: var(--am-space-md);
+}
+.ananta-page-hero__sub {
+    font-size: var(--am-text-lg);
+    color: var(--am-text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+.ananta-page-hero__meta {
+    margin-top: var(--am-space-md);
+    font-size: var(--am-text-sm);
+    color: var(--am-text-muted);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   ABOUT PAGE
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--am-space-3xl);
+    align-items: center;
+}
+.ananta-about-grid--reverse {
+    direction: rtl;
+}
+.ananta-about-grid--reverse > * {
+    direction: ltr;
+}
+.ananta-about-grid__img {
+    border-radius: var(--am-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--am-shadow-lg);
+}
+.ananta-about-grid__img img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+.ananta-about-grid__text h2 {
+    font-family: var(--am-font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-lg);
+}
+.ananta-about-grid__text p {
+    color: var(--am-text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--am-space-md);
+}
+
+@media (max-width: 768px) {
+    .ananta-about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--am-space-xl);
+    }
+    .ananta-about-grid--reverse {
+        direction: ltr;
+    }
+    .ananta-about-grid__img img {
+        height: 280px;
+    }
+}
+
+/* Values */
+.ananta-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--am-space-xl);
+}
+.ananta-value-card {
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    padding: var(--am-space-xl);
+    text-align: center;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+.ananta-value-card:hover {
+    box-shadow: var(--am-shadow-md);
+    transform: translateY(-4px);
+}
+.ananta-value-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(34, 139, 34, 0.08);
+    margin-bottom: var(--am-space-md);
+}
+.ananta-value-card h3 {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-base);
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-sm);
+}
+.ananta-value-card p {
+    font-size: var(--am-text-sm);
+    color: var(--am-text-secondary);
+    line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+    .ananta-values-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .ananta-values-grid { grid-template-columns: 1fr; }
+}
+
+/* Stats */
+.ananta-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--am-space-xl);
+    text-align: center;
+}
+.ananta-stat__number {
+    font-family: var(--am-font-heading);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--am-green-600);
+}
+.ananta-stat__suffix {
+    font-family: var(--am-font-heading);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 600;
+    color: var(--am-green-600);
+}
+.ananta-stat__label {
+    display: block;
+    margin-top: var(--am-space-xs);
+    font-size: var(--am-text-sm);
+    color: var(--am-text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.ananta-section--green .ananta-stat__number,
+.ananta-section--green .ananta-stat__suffix {
+    color: var(--am-white);
+}
+.ananta-section--green .ananta-stat__label {
+    color: rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 575px) {
+    .ananta-stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   CONTACT PAGE
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--am-space-2xl);
+    align-items: start;
+}
+@media (max-width: 768px) {
+    .ananta-contact-grid { grid-template-columns: 1fr; }
+}
+.ananta-contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: var(--am-space-lg);
+}
+.ananta-contact-card {
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    padding: var(--am-space-xl);
+    transition: box-shadow 0.3s, transform 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.ananta-contact-card:hover {
+    box-shadow: var(--am-shadow-md);
+    transform: translateY(-2px);
+}
+.ananta-contact-card--wa {
+    background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+    border-color: #86efac;
+}
+.ananta-contact-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(34, 139, 34, 0.08);
+    margin-bottom: var(--am-space-sm);
+}
+.ananta-contact-card__icon--wa {
+    background: #25d366;
+    color: white;
+}
+.ananta-contact-card h3 {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-base);
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-xs);
+}
+.ananta-contact-card p {
+    color: var(--am-text-secondary);
+    font-size: var(--am-text-sm);
+    line-height: 1.5;
+}
+.ananta-contact-card a {
+    color: var(--am-green-600);
+    text-decoration: none;
+    font-weight: 500;
+}
+.ananta-contact-card a:hover {
+    text-decoration: underline;
+}
+.ananta-contact-card__note {
+    color: var(--am-text-muted) !important;
+    font-size: 0.8rem !important;
+    margin-top: var(--am-space-xs);
+}
+.ananta-contact-card__cta {
+    display: inline-block;
+    margin-top: var(--am-space-sm);
+    color: #16a34a;
+    font-weight: 600;
+    font-size: var(--am-text-sm);
+}
+.ananta-contact-map {
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--am-shadow-md);
+}
+.ananta-contact-map iframe {
+    display: block;
+    width: 100%;
+    min-height: 500px;
+}
+
+/* Hours */
+.ananta-hours-table {
+    background: var(--am-white);
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius-lg);
+    overflow: hidden;
+}
+.ananta-hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--am-space-md) var(--am-space-xl);
+    border-bottom: 1px solid var(--am-border);
+    font-size: var(--am-text-sm);
+}
+.ananta-hours-row:last-child { border-bottom: none; }
+.ananta-hours-row span:first-child {
+    font-weight: 500;
+    color: var(--am-text-primary);
+}
+.ananta-hours-row span:last-child {
+    color: var(--am-text-secondary);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   LEGAL PAGES (Privacy, Terms, Delivery)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ananta-legal-content {
+    max-width: 800px;
+}
+.ananta-legal-section {
+    margin-bottom: var(--am-space-2xl);
+    padding-bottom: var(--am-space-2xl);
+    border-bottom: 1px solid var(--am-border);
+}
+.ananta-legal-section:last-child {
+    border-bottom: none;
+}
+.ananta-legal-section h2 {
+    font-family: var(--am-font-heading);
+    font-size: var(--am-text-xl);
+    color: var(--am-text-primary);
+    margin-bottom: var(--am-space-lg);
+}
+.ananta-legal-section p {
+    color: var(--am-text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--am-space-md);
+}
+.ananta-legal-section ul {
+    margin: var(--am-space-md) 0;
+    padding-left: var(--am-space-xl);
+}
+.ananta-legal-section li {
+    color: var(--am-text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--am-space-xs);
+}
+.ananta-legal-section a {
+    color: var(--am-green-600);
+    text-decoration: none;
+    font-weight: 500;
+}
+.ananta-legal-section a:hover {
+    text-decoration: underline;
+}
+
+/* Delivery table */
+.ananta-delivery-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--am-space-lg) 0;
+    font-size: var(--am-text-sm);
+}
+.ananta-delivery-table th {
+    background: var(--am-bg-alt);
+    padding: var(--am-space-sm) var(--am-space-md);
+    text-align: left;
+    font-weight: 600;
+    color: var(--am-text-primary);
+    border-bottom: 2px solid var(--am-border);
+}
+.ananta-delivery-table td {
+    padding: var(--am-space-sm) var(--am-space-md);
+    border-bottom: 1px solid var(--am-border);
+    color: var(--am-text-secondary);
+}
+.ananta-delivery-table tbody tr:hover {
+    background: var(--am-bg-alt);
+}
+
+/* Generic page content from WP editor */
+.ananta-page-content {
+    color: var(--am-text-secondary);
+    line-height: 1.8;
+}
+.ananta-page-content h2,
+.ananta-page-content h3 {
+    color: var(--am-text-primary);
+    margin-top: var(--am-space-xl);
+    margin-bottom: var(--am-space-md);
+}
+.ananta-page-content p {
+    margin-bottom: var(--am-space-md);
+}
+.ananta-page-content a {
+    color: var(--am-green-600);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   PREFERS REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    .ananta-car-card,
+    .ananta-btn--whatsapp,
+    .ananta-btn--booking,
+    .ananta-wa-btn--card,
+    .ananta-btn-view,
+    .ananta-sticky-btn {
+        transition: none;
+    }
+    .ananta-car-card:hover {
+        transform: none;
+    }
+    .ananta-360-viewer__hint {
+        animation: none;
+    }
+}

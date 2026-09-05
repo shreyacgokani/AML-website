@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 *.log
+wp-config.php
+.cursor/
+wp-content/uploads/wc-logs/
+wp-content/debug.log
